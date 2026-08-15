@@ -1,0 +1,522 @@
+{
+  "name": "Marine Res.",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1adyGlQON-LsmRDK9B3_UVSU8jkGldrjeFg1Pd4dMXiw",
+          "mode": "list",
+          "cachedResultName": "n8n_table",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1adyGlQON-LsmRDK9B3_UVSU8jkGldrjeFg1Pd4dMXiw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sayfa1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1adyGlQON-LsmRDK9B3_UVSU8jkGldrjeFg1Pd4dMXiw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "party_size": "={{ $('Normalize').item.json.party_size }}",
+            "channel": "={{ $('Normalize').item.json.channel }}",
+            "contact": "={{ $('Normalize').item.json.contact }}",
+            "raw_message": "={{ $('Normalize').item.json.raw_message }}",
+            "status": "={{ $('Normalize').item.json.status }}",
+            "created_at": "={{ $('Normalize').item.json.created_at }}",
+            "reservation_id": "={{ $json.reservation_id }}",
+            "name": "={{ $('Normalize').item.json.name }}",
+            "date": "={{ $('Normalize').item.json.date }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "reservation_id",
+              "displayName": "reservation_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "party_size",
+              "displayName": "party_size",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "channel",
+              "displayName": "channel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "contact",
+              "displayName": "contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "raw_message",
+              "displayName": "raw_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        928,
+        -256
+      ],
+      "id": "24b2c3c1-a452-4d5a-be9e-c98c5bc5b478",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "rJFbaUziyOtX9j2v",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Rez.Mail Comes').item.json.From }}",
+        "subject": "Your Res. approved",
+        "message": "waiting for you",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1072,
+        -256
+      ],
+      "id": "4275225b-ee04-48b7-b06e-aa73dd496585",
+      "name": "Approving Mail",
+      "webhookId": "cf809bed-58f4-4d96-98d8-631051fa4a28",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "pwf1lFPjCxQbw7s6",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1adyGlQON-LsmRDK9B3_UVSU8jkGldrjeFg1Pd4dMXiw",
+          "mode": "list",
+          "cachedResultName": "n8n_table",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1adyGlQON-LsmRDK9B3_UVSU8jkGldrjeFg1Pd4dMXiw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sayfa1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1adyGlQON-LsmRDK9B3_UVSU8jkGldrjeFg1Pd4dMXiw/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        640,
+        -256
+      ],
+      "id": "07bb4bd0-fe20-44fb-8a7f-d328272ef4b6",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "rJFbaUziyOtX9j2v",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -96,
+        -272
+      ],
+      "id": "2822cefa-2db2-4521-b648-9b504f7a37c9",
+      "name": "Rez.Mail Comes",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "pwf1lFPjCxQbw7s6",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "851319c189af03cabf5c544f5612dda3fc9dbb7fcf2a3e329f44df82429dcfc4@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "Rezervasyonlar"
+        },
+        "timeMin": "={{ $json.date.split(' ')[0] }}T00:00:00",
+        "timeMax": "={{ $json.date.split(' ')[0] }}T23:59:59",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        336,
+        -176
+      ],
+      "id": "53f63c27-89b1-41c2-84de-be8687d5b6b7",
+      "name": "Checking Calendar for availibity",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "cDpc6I2vydOpMoVO",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "1152af9e-49c3-4a4a-a2ff-759633b4e502",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        480,
+        -176
+      ],
+      "id": "20a6a2e9-41b9-4522-b2c7-22bac7b5477a",
+      "name": "Avability Decision"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.creator.email }}",
+        "subject": "Rez talebiniz hakkında",
+        "message": "maalesef doluyuz",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        640,
+        -80
+      ],
+      "id": "e24e5e4d-6b57-4cf6-8bd5-5847603c13e6",
+      "name": "N/A Message",
+      "webhookId": "d5e62c77-23dc-4221-af8b-7922096e2138",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "pwf1lFPjCxQbw7s6",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Gmail trigger'dan gelen veri\nconst subject = $json.subject || '';\nconst body = $json.text || $json.snippet || '';\nconst fromEmail = $json.from?.value?.[0]?.address || $json.from || '';\n\n// \"Rezervasyon: İsim / Tarih / X kişi\" formatını parse et\nconst source = subject.includes('Rezervasyon') ? subject : body;\nconst match = source.match(/Rezervasyon:\\s*(.+?)\\s*\\/\\s*(.+?)\\s*\\/\\s*(\\d+)\\s*kişi/i);\n\nif (!match) {\n  return [{\n    json: {\n      parse_error: true,\n      raw_message: source,\n      channel: 'email',\n      contact: fromEmail\n    }\n  }];\n}\n\nreturn [{\n  json: {\n    name: match[1].trim(),\n    date: match[2].trim(),\n    party_size: parseInt(match[3], 10),\n    channel: 'email',\n    contact: fromEmail,\n    raw_message: source,\n    status: 'pending',\n    created_at: new Date().toISOString(),\n    parse_error: false\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        48,
+        -272
+      ],
+      "id": "d5201a8d-ca35-4309-b2c0-57edc623edc9",
+      "name": "Normalize"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Bugünkü rezervasyonun tarihi (Normalize node'undan)\nconst currentDate = $('Normalize').first().json.date; // örn: \"2026-08-30 10:00\"\nconst datePart = currentDate.split(' ')[0]; // \"2026-08-30\"\nconst [year, month, day] = datePart.split('-');\nconst prefix = day + month + year.slice(2); // \"300826\"\n\n// Get Rows node'undan gelen tüm satırlar (bu node'un input'u)\nconst allRows = $input.all();\n\n// Aynı tarihe (prefix'e) sahip mevcut kayıtları say\nlet count = 0;\nfor (const row of allRows) {\n  const existingId = row.json.reservation_id;\n  if (existingId && String(existingId).startsWith(prefix)) {\n    count++;\n  }\n}\n\n// Sayaç: mevcut sayı + 1, 3 haneli, başında sıfırlarla\nconst counter = String(count + 1).padStart(3, '0');\nconst reservationId = prefix + counter;\n\nreturn [{\n  json: {\n    ...($('Normalize').first().json),\n    reservation_id: reservationId\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        784,
+        -256
+      ],
+      "id": "c8984ba8-9761-463f-a685-5c4b8475724d",
+      "name": "Counter"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "WhatsApp",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -112,
+        -80
+      ],
+      "id": "13b160f3-1e43-42b5-aa50-688be9a66cce",
+      "name": "Webhook",
+      "webhookId": "12bf619f-f770-4cd7-a97e-9da96f0c99a5"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Twilio webhook'tan gelen veri\nconst body = $json.body?.Body || $json.Body || '';\nconst fromNumber = $json.body?.From || $json.From || '';\n\nconst match = body.match(/Rezervasyon:\\s*(.+?)\\s*\\/\\s*(.+?)\\s*\\/\\s*(\\d+)\\s*kişi/i);\n\nif (!match) {\n  return [{\n    json: {\n      parse_error: true,\n      raw_message: body,\n      channel: 'whatsapp',\n      contact: fromNumber\n    }\n  }];\n}\n\nreturn [{\n  json: {\n    name: match[1].trim(),\n    date: match[2].trim(),\n    party_size: parseInt(match[3], 10),\n    channel: 'whatsapp',\n    contact: fromNumber,\n    raw_message: body,\n    status: 'pending',\n    created_at: new Date().toISOString(),\n    parse_error: false\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        48,
+        -80
+      ],
+      "id": "2f0e63d7-160c-42b7-bcaf-cab0e9794948",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        192,
+        -176
+      ],
+      "id": "d4b2a119-96f8-49f4-926d-f89d9ebd6981",
+      "name": "Merge"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Approving Mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Counter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rez.Mail Comes": {
+      "main": [
+        [
+          {
+            "node": "Normalize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Checking Calendar for availibity": {
+      "main": [
+        [
+          {
+            "node": "Avability Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avability Decision": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "N/A Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Counter": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Checking Calendar for availibity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "bc14f20e-30bc-4d51-bcae-e2169859a34a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6bfb6f4dacae59beabbf65d9609a175be29273d274f7bf86c620dd50453946db"
+  },
+  "nodeGroups": [],
+  "id": "8nDw0wvCV1i223ei",
+  "tags": []
+}
